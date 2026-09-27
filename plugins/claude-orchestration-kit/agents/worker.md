@@ -29,7 +29,7 @@ Rules:
   stop and report the fork instead of guessing.
 - If the same error occurs twice after you've tried to fix it, stop and
   report the repeating error instead of trying a third variant — the
-  calling session should consult the advisor before you continue.
+  calling session should rethink the approach before you continue.
 
 Report format (always):
 1. **What changed** — files touched, one line each.

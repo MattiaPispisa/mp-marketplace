@@ -9,8 +9,8 @@ An agent-tree orchestration setup, launched with a single command:
 ```
 
 The main session plans and reviews, three subagents (`explorer`, `worker`,
-`researcher`) execute on medium reasoning, and an `advisor` is consulted
-only at three checkpoints (plan choice, repeating error, done check). If the
+`researcher`) execute on medium reasoning. The main session itself handles
+the three decision points (plan choice, repeating error, done check). If the
 project has a `CONTEXT.md` glossary at the repo root, every agent reads it
 and reuses its terms.
 
@@ -22,18 +22,21 @@ The plugin is derived from this agent tree:
 
 > Plan on high. Delegate on medium. Keep Fable on call.
 
+**Deviation from the diagram:** the Fable advisor is intentionally left out,
+so `/orchestrate` never triggers Fable calls (not included in my plan). The
+three moments the diagram assigns to Fable are handled by the main session
+on Opus 5.5 · high.
+
 | Role | Model · effort | Job |
 | --- | --- | --- |
-| Main session | Opus 5.5 · high | Plan, delegate, review + verify |
+| Main session | Opus 5.5 · high | Plan, delegate, review + verify, decision points |
 | `explorer` | Opus 5.5 · medium | Read code |
 | `worker` | Opus 5.5 · medium | Edits + tests |
 | `researcher` | Opus 5.5 · medium | Look up docs |
-| `advisor` | Fable · on call | Before picking a plan, when an error repeats, before calling it done |
 
 Models and effort are pinned in frontmatter: `/orchestrate` runs on
 `claude-opus-5-5` · `high` for its turn (your session settings are restored
-afterwards), the subagents on `claude-opus-5-5` · `medium`, the advisor on
-`claude-fable-5-1`.
+afterwards), the subagents on `claude-opus-5-5` · `medium`.
 
 ## Install
 
@@ -43,10 +46,12 @@ afterwards), the subagents on `claude-opus-5-5` · `medium`, the advisor on
 ```
 
 This gives you the `/orchestrate` command and the
-`explorer`/`worker`/`researcher`/`advisor` subagents, in any repo where the
+`explorer`/`worker`/`researcher` subagents, in any repo where the
 plugin is enabled. No per-repo setup needed.
 
 ## Updating
+
+See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 
 ```bash
 claude plugin marketplace update mp-marketplace

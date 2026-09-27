@@ -4,7 +4,7 @@
 
 | Plugin | Description |
 | --- | --- |
-| [`claude-orchestration-kit`](plugins/claude-orchestration-kit) | Agent-tree orchestration: Opus 5.5 main session on high, `explorer`/`worker`/`researcher` subagents on medium, Fable advisor on call. |
+| [`claude-orchestration-kit`](plugins/claude-orchestration-kit) | Agent-tree orchestration: Opus 5.5 main session on high, `explorer`/`worker`/`researcher` subagents on medium. No Fable advisor. |
 
 ## Install
 

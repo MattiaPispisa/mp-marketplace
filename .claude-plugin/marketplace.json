@@ -8,7 +8,7 @@
     {
       "name": "claude-orchestration-kit",
       "source": "./plugins/claude-orchestration-kit",
-      "description": "EXPERIMENTAL: explorer/worker/researcher subagents (Opus 5.5 · medium), on-call Fable advisor, all driven by a single /orchestrate command."
+      "description": "EXPERIMENTAL: explorer/worker/researcher subagents (Opus 5.5 · medium), all driven by a single /orchestrate command."
     }
   ]
 }
