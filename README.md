@@ -1,10 +1,5 @@
 # mp-marketplace (EXPERIMENTAL)
 
-> **⚠️ Experimental.** This is my personal Claude Code plugin marketplace.
-> I'm testing these plugins on my own projects first — they are not vetted
-> for team/production use. Expect breaking changes without notice. Use at
-> your own risk.
-
 ## Plugins
 
 | Plugin | Description |

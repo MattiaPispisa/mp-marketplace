@@ -1,6 +1,6 @@
 {
   "name": "mp-marketplace",
-  "description": "EXPERIMENTAL personal marketplace of Claude Code plugins by Mattia Pispisa. Tested first on my own projects — expect breaking changes.",
+  "description": "marketplace of Claude Code plugins by Mattia Pispisa.",
   "owner": {
     "name": "Mattia Pispisa"
   },
@@ -8,7 +8,7 @@
     {
       "name": "claude-orchestration-kit",
       "source": "./plugins/claude-orchestration-kit",
-      "description": "EXPERIMENTAL: explorer/worker/researcher subagents (Opus 5.5 · medium), on-call Fable advisor, /orchestrate + /advisor commands, grep-first + CONTEXT.md discipline."
+      "description": "EXPERIMENTAL: explorer/worker/researcher subagents (Opus 5.5 · medium), on-call Fable advisor, all driven by a single /orchestrate command."
     }
   ]
 }

@@ -1,17 +1,18 @@
 # claude-orchestration-kit (EXPERIMENTAL)
 
-Personal, work-in-progress Claude Code plugin. Not vetted for team/production
-use — published mainly so it's installable across my own repos without
-copy-pasting `.claude/` by hand. Use at your own risk, expect breaking
-changes without notice.
-
 ## What it is
 
-An agent-tree orchestration setup: a main session that plans and reviews,
-three subagents (`explorer`, `worker`, `researcher`) that execute on medium
-reasoning, and an `advisor` consulted only at three checkpoints (plan choice,
-repeating error, done-check) — plus a grep-first search discipline and an
-optional shared `CONTEXT.md` domain glossary per project.
+An agent-tree orchestration setup, launched with a single command:
+
+```
+/orchestrate <task>
+```
+
+The main session plans and reviews, three subagents (`explorer`, `worker`,
+`researcher`) execute on medium reasoning, and an `advisor` is consulted
+only at three checkpoints (plan choice, repeating error, done check). If the
+project has a `CONTEXT.md` glossary at the repo root, every agent reads it
+and reuses its terms.
 
 ## Reference diagram
 
@@ -29,9 +30,10 @@ The plugin is derived from this agent tree:
 | `researcher` | Opus 5.5 · medium | Look up docs |
 | `advisor` | Fable · on call | Before picking a plan, when an error repeats, before calling it done |
 
-Subagent model and effort are set in each agent's frontmatter
-(`model: claude-opus-5-5`, `effort: medium`). The main session's model and
-effort are yours to set (`/model`, `/effort high`).
+Models and effort are pinned in frontmatter: `/orchestrate` runs on
+`claude-opus-5-5` · `high` for its turn (your session settings are restored
+afterwards), the subagents on `claude-opus-5-5` · `medium`, the advisor on
+`claude-fable-5-1`.
 
 ## Install
 
@@ -40,22 +42,9 @@ effort are yours to set (`/model`, `/effort high`).
 /plugin install claude-orchestration-kit@mp-marketplace
 ```
 
-This gives you the `/orchestrate` and `/advisor` commands, and the
+This gives you the `/orchestrate` command and the
 `explorer`/`worker`/`researcher`/`advisor` subagents, in any repo where the
-plugin is enabled.
-
-## Manual step: project rules
-
-Plugins ship commands, agents and skills — they don't write into a target
-repo's own `CLAUDE.md`. To get the orchestration *rules* (when to delegate,
-grep-first discipline, the three advisor checkpoints) applied automatically
-in a given project, copy them in once per repo from a clone of this
-marketplace:
-
-```bash
-cp plugins/claude-orchestration-kit/CLAUDE.md.reference /path/to/your-repo/CLAUDE.md   # or append if one exists
-cp plugins/claude-orchestration-kit/CONTEXT.md.template /path/to/your-repo/CONTEXT.md  # optional, fill in as needed
-```
+plugin is enabled. No per-repo setup needed.
 
 ## Updating
 

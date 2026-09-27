@@ -1,7 +1,7 @@
 {
   "name": "claude-orchestration-kit",
   "version": "0.1.0",
-  "description": "EXPERIMENTAL, personal use: agent-tree orchestration for Claude Code — explorer/worker/researcher subagents, an on-call advisor, grep-first search discipline, and a shared CONTEXT.md glossary pattern.",
+  "description": "EXPERIMENTAL, personal use: agent-tree orchestration for Claude Code — explorer/worker/researcher subagents and an on-call advisor, driven by a single /orchestrate command.",
   "author": {
     "name": "Mattia Pispisa"
   }
