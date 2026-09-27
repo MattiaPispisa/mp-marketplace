@@ -1,5 +1,5 @@
 {
-  "name": "mattiapispisa-marketplace",
+  "name": "mp-marketplace",
   "description": "EXPERIMENTAL personal marketplace of Claude Code plugins by Mattia Pispisa. Tested first on my own projects — expect breaking changes.",
   "owner": {
     "name": "Mattia Pispisa"

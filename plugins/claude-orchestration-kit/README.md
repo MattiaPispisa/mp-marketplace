@@ -36,8 +36,8 @@ effort are yours to set (`/model`, `/effort high`).
 ## Install
 
 ```
-/plugin marketplace add mattiapispisa/claude-marketplace
-/plugin install claude-orchestration-kit@mattiapispisa-marketplace
+/plugin marketplace add mattiapispisa/mp-marketplace
+/plugin install claude-orchestration-kit@mp-marketplace
 ```
 
 This gives you the `/orchestrate` and `/advisor` commands, and the
@@ -60,12 +60,12 @@ cp plugins/claude-orchestration-kit/CONTEXT.md.template /path/to/your-repo/CONTE
 ## Updating
 
 ```bash
-claude plugin marketplace update mattiapispisa-marketplace
-claude plugin update claude-orchestration-kit@mattiapispisa-marketplace
+claude plugin marketplace update mp-marketplace
+claude plugin update claude-orchestration-kit@mp-marketplace
 ```
 
 ## Uninstall
 
 ```bash
-claude plugin uninstall claude-orchestration-kit@mattiapispisa-marketplace
+claude plugin uninstall claude-orchestration-kit@mp-marketplace
 ```
