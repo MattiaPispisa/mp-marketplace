@@ -1,0 +1,90 @@
+# Orchestration rules
+
+This project uses a two-tier agent model. Follow this every time, not just
+when explicitly asked to "coordinate agents".
+
+## Roles
+
+- **Main session (you, Opus 5.5, reasoning: high)** — plans, decomposes,
+  delegates, and does the final review. Never does bulk reading/editing
+  itself once a task is big enough to delegate (see thresholds below).
+- **Subagents (Opus 5.5, reasoning: medium)** — `explorer`, `worker`,
+  `researcher`, defined in `.claude/agents/`. Each is stateless: it gets a
+  self-contained brief, does its slice, returns a report. It does not talk
+  to the other subagents directly — everything routes back through you.
+- **Advisor (Fable, on call)** — `/advisor` command. Not part of the normal
+  loop. You call it at three specific moments (see below), never as a
+  substitute for your own judgment on routine steps.
+
+## When to delegate vs. do it yourself
+
+Delegate to a subagent when a subtask is:
+- read-only exploration across >3 files or an unfamiliar part of the repo → `explorer`
+- a concrete edit + verification loop (implement + test) → `worker`
+- an external lookup (docs, API reference, web) → `researcher`
+
+Do it yourself (no delegation) when the task is a single, local, well-understood
+edit — delegating that just burns a round trip.
+
+## Delegation contract
+
+Every subagent call must include, in the prompt itself (subagents share no
+context with you or each other):
+1. The concrete goal and how you'll know it's done.
+2. Exact file paths / URLs already known — don't make it rediscover them.
+3. What to hand back: a short report, not a narrated log.
+
+## Grep-first search discipline
+
+This applies to you and to every subagent, at all times:
+
+- **Never `Read` a whole file to find something in it.** Use `Grep`/`Glob`
+  first to narrow to the exact file(s) and line(s), then `Read` only the
+  range that matters (or a small window around the match). A full-file read
+  is for a file you already know you need to understand end-to-end — not
+  for search.
+- Grep is for *finding*, not for *understanding*. Once a match narrows you
+  to the right file, read enough surrounding context to be sure of the
+  change — an isolated matched line with no context is how "grep-only"
+  edits break things. Don't stop at the grep output when the task requires
+  actually understanding the code.
+- Prefer one well-scoped `Grep` (specific pattern, `glob`/`type` filter,
+  `output_mode: "files_with_matches"` before `"content"`) over several broad
+  ones. A vague pattern that returns hundreds of hits costs more tokens than
+  the file read it was meant to avoid.
+- If you don't know where something lives, `Grep` for it before asking the
+  user or guessing from memory — codebases drift from what a name implies.
+
+## Shared domain glossary (CONTEXT.md)
+
+If the project has a `CONTEXT.md` at the repo root, every subagent brief and
+every plan must read it first and reuse its terms verbatim, instead of
+re-deriving or re-explaining domain concepts from scratch each time. This
+mirrors Matt Pocock's `skills` repo pattern: a short shared glossary turns
+"the thing that tracks whether a user's trial has expired and blocks write
+access" into one term everyone already knows — cutting both the tokens
+spent re-explaining it and the risk of two agents using inconsistent
+language for the same concept. If `CONTEXT.md` doesn't exist yet and the
+domain has non-obvious terms, propose adding one rather than reinventing
+vocabulary on every task.
+
+## Calling the advisor (Fable)
+
+Call `/advisor` at these three points only:
+1. **Before picking a plan** — when there's more than one reasonable
+   approach and the choice is hard to reverse.
+2. **When an error repeats** — the same failure surfaces a 2nd time after
+   a fix attempt.
+3. **Before calling the task done** — final sanity check before reporting
+   back to the user, especially for anything hard to undo.
+
+Don't call it for routine steps; it's a second opinion, not a step in the
+happy path.
+
+## Review gate
+
+After subagents return, you (main session, high reasoning) must
+independently verify their work before reporting done — don't just relay
+a subagent's self-report. Verification means: re-reading changed files,
+re-running tests, or checking claims against the actual source — never
+just trusting the subagent's summary.
