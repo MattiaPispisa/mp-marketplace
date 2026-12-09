@@ -8,32 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
-- `blueprint` skill: turns a context + goal into an executable plan file
-  (`.claude/plans/<slug>.md`). Gates on missing context/goal and on
-  unreadable context, resolves doubts one question at a time, agrees the
-  execution rules (agents, step validation, next step, final validation,
-  plan in git, `/orchestrate` for complex steps), and re-reads the plan with
-  a fresh reviewer subagent until it is coherent. Ships a plan template and
-  an execution-rules reference.
-- `execute-plan` skill: runs a plan step by step following its recorded
-  rules, validates each step independently and keeps the progress log
-  current.
-- `blueprint` runs only when invoked explicitly (`/blueprint`):
-  `disable-model-invocation: true`, so Claude never starts it on its own.
+- `/blueprint` (explicit-only) writes an agreed plan file in `.claude/plans/`; `execute-plan` runs it step by step with per-step validation and a progress log.
 
 ### Changed
 
-- `explorer`, `worker`, `researcher` and `/orchestrate` now use the `opus`
-  model alias instead of the pinned `claude-opus-5-5`, so they follow the
-  latest Opus without plugin updates.
-- **Renamed the plugin** from `claude-orchestration-kit` to
-  `agentic-workflow`: it now covers plan → execute → verify, and the
-  `claude-` prefix is reserved for plugin names. Reinstall required (see
-  README).
-- `/orchestrate` moved from `commands/` (legacy) to `skills/orchestrate/`,
-  and can now be invoked by the model, so `execute-plan` can run complex or
-  delicate plan steps through it. Its description limits it to explicit use
-  and plan steps. It gained a section on running a single plan step.
+- Renamed from `claude-orchestration-kit` to `agentic-workflow`: reinstall required (see the marketplace README).
+- `orchestrate` moved from `commands/` to `skills/`, can run single plan steps for `execute-plan`, and it and its agents use the `opus` alias (latest Opus).
 
 ## [0.1.0] - 2026-09-27
 
