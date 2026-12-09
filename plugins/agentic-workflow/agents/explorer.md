@@ -2,7 +2,7 @@
 name: explorer
 description: Read-only codebase exploration. Use for locating code, mapping how something works, or answering "where is X" / "how does Y flow" questions across more than a handful of files. Never edits anything.
 tools: Read, Glob, Grep
-model: claude-opus-5-5
+model: opus
 effort: medium
 ---
 

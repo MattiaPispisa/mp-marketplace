@@ -2,7 +2,7 @@
 name: worker
 description: Implements a concrete, well-scoped code change and verifies it (runs tests/build/lint). Use once the approach is decided — this agent executes, it does not choose between architectures.
 tools: Read, Edit, Write, Bash, Glob, Grep
-model: claude-opus-5-5
+model: opus
 effort: medium
 ---
 

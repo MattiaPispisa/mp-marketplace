@@ -2,6 +2,7 @@
 name: blueprint
 description: Turn a context and a goal into an agreed, executable plan written to a Markdown file. It checks that every piece of provided context is actually readable, resolves every doubt with the user one question at a time, agrees how the work will be executed (subagents, validation, what "next step" means, final validation), writes the plan with a progress log, then re-reads and refines it until it is coherent and doubt-free. Use whenever the user asks to plan, design a plan, "pianificare", write a plan/blueprint/spec before doing the work, or break a sizeable job into steps for agents to execute later. It only plans: execution is the job of the execute-plan skill.
 argument-hint: <context + goal>
+disable-model-invocation: true
 ---
 
 # Blueprint

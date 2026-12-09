@@ -18,9 +18,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - `execute-plan` skill: runs a plan step by step following its recorded
   rules, validates each step independently and keeps the progress log
   current.
+- `blueprint` runs only when invoked explicitly (`/blueprint`):
+  `disable-model-invocation: true`, so Claude never starts it on its own.
 
 ### Changed
 
+- `explorer`, `worker`, `researcher` and `/orchestrate` now use the `opus`
+  model alias instead of the pinned `claude-opus-5-5`, so they follow the
+  latest Opus without plugin updates.
 - **Renamed the plugin** from `claude-orchestration-kit` to
   `agentic-workflow`: it now covers plan → execute → verify, and the
   `claude-` prefix is reserved for plugin names. Reinstall required (see

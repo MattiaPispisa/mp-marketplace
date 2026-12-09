@@ -2,7 +2,7 @@
 name: orchestrate
 description: Run a task through the full agent tree — plan (high), delegate to explorer/worker/researcher (medium), review and verify (high). Use when the user runs /orchestrate, or when executing a step of a plan file that is marked to run via orchestrate (complex or delicate steps). Do not pick it on your own for ordinary tasks.
 argument-hint: <task> | <plan-file> step <n>
-model: claude-opus-5-5
+model: opus
 effort: high
 ---
 

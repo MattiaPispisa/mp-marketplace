@@ -4,11 +4,9 @@
 
 | Plugin | Description |
 | --- | --- |
-| [`agentic-workflow`](plugins/agentic-workflow) | Plan → execute → verify: `/blueprint` writes an agreed plan file, `/execute-plan` runs it through subagents, `/orchestrate` drives the `explorer`/`worker`/`researcher` agent tree (Opus 5.5). No Fable advisor. Formerly `claude-orchestration-kit`. |
+| [`agentic-workflow`](plugins/agentic-workflow) | Plan → execute → verify: `/blueprint` writes an agreed plan file, `/execute-plan` runs it through subagents, `/orchestrate` drives the `explorer`/`worker`/`researcher` agent tree (latest Opus). No Fable advisor. Formerly `claude-orchestration-kit`. |
 
 ## Install
-
-> Upgrading from `claude-orchestration-kit`? See [Migrating from 0.1.x](plugins/agentic-workflow/README.md#migrating-from-01x).
 
 Inside a Claude Code session:
 
@@ -29,6 +27,16 @@ claude plugin install agentic-workflow@mp-marketplace
 ```bash
 claude plugin marketplace update mp-marketplace
 claude plugin update agentic-workflow@mp-marketplace
+```
+
+### Migrating from `claude-orchestration-kit` (0.1.x)
+
+The plugin was renamed, so the old install must be replaced:
+
+```bash
+claude plugin marketplace update mp-marketplace
+claude plugin uninstall claude-orchestration-kit@mp-marketplace
+claude plugin install agentic-workflow@mp-marketplace
 ```
 
 ## Uninstall
