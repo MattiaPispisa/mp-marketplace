@@ -4,6 +4,17 @@ All notable changes to this plugin are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-09
+
+### Added
+
+- `/blueprint` (explicit-only) writes an agreed plan file in `.claude/plans/`; `execute-plan` runs it step by step with per-step validation and a progress log.
+
+### Changed
+
+- Renamed from `claude-orchestration-kit` to `agentic-workflow`: reinstall required (see the marketplace README).
+- `orchestrate` moved from `commands/` to `skills/`, can run single plan steps for `execute-plan`, and it and its agents use the `opus` alias (latest Opus).
+
 ## [0.1.0] - 2026-09-27
 
 ### Added

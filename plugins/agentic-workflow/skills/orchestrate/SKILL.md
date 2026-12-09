@@ -1,15 +1,30 @@
 ---
-description: Run a task through the full agent tree — plan (high), delegate to explorer/worker/researcher (medium), review and verify (high).
-argument-hint: <task>
-model: claude-opus-5-5
+name: orchestrate
+description: Run a task through the full agent tree — plan (high), delegate to explorer/worker/researcher (medium), review and verify (high). Use when the user runs /orchestrate, or when executing a step of a plan file that is marked to run via orchestrate (complex or delicate steps). Do not pick it on your own for ordinary tasks.
+argument-hint: <task> | <plan-file> step <n>
+model: opus
 effort: high
-disable-model-invocation: true
 ---
 
 Task: $ARGUMENTS
 
 Follow this sequence. Do not skip steps even if a step feels unnecessary for
 a small task — say why you're skipping it instead of silently omitting it.
+
+## When the task is a step of a plan file
+
+If the task points at a plan file (for example one written by the
+`blueprint` skill under `.claude/plans/`) and a step of it, the step is your
+whole task:
+- Read the plan file first. Its **Goal**, **Decisions** and **Execution
+  rules** sections bind you: do not reopen decisions recorded there.
+- Scope is that single step. Don't start the next one, and don't update the
+  plan's progress log or run the "move to next step" rule (commit, push…):
+  whoever invoked you (usually `execute-plan`) does that after validating
+  your result.
+- The step's **Done when** and **Validation** fields are your done check.
+- If the step turns out to need a decision the plan doesn't cover, stop and
+  report the fork instead of guessing.
 
 ## 0. Load shared context
 If `CONTEXT.md` exists at the repo root, read it before planning and reuse
@@ -23,7 +38,8 @@ Decompose the task into subtasks and classify each one:
 - a concrete edit + verification loop (implement + test) → `worker`
 - an external lookup (docs, API reference, web) → `researcher`
 - a single, local, well-understood edit → do it yourself (delegating it just
-  burns a round trip)
+  burns a round trip) — unless the plan's execution rules say the main
+  session must not edit, in which case delegate it to `worker` too
 
 If there is more than one reasonable overall approach, commit to one: say
 which you pick, why, and the concrete failure mode of the one(s) you didn't
@@ -59,4 +75,3 @@ the result actually satisfies it, not just that it runs. Flag anything
 irreversible that wasn't double-checked (deletes, sends, force-pushes, prod
 changes). Then report: what was done, verification performed, and any open issues —
 no step-by-step narration of how you got there.
-
