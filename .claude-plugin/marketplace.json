@@ -6,9 +6,9 @@
   },
   "plugins": [
     {
-      "name": "claude-orchestration-kit",
-      "source": "./plugins/claude-orchestration-kit",
-      "description": "EXPERIMENTAL: explorer/worker/researcher subagents (Opus 5.5 · medium), all driven by a single /orchestrate command."
+      "name": "agentic-workflow",
+      "source": "./plugins/agentic-workflow",
+      "description": "EXPERIMENTAL: plan → execute → verify. /blueprint writes the plan, /execute-plan runs it via subagents, /orchestrate drives the explorer/worker/researcher agent tree (Opus 5.5)."
     }
   ]
 }

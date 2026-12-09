@@ -1,0 +1,85 @@
+# Plan: <title>
+
+<!-- Guidance comments like this one are for the author: delete them all. -->
+
+- **Status:** draft <!-- draft | ready | in progress | blocked | done -->
+- **Created:** <YYYY-MM-DD>
+- **Plan file:** `<path of this file>`
+- **Execute with:** `/execute-plan <path of this file>`
+
+## 1. Goal
+
+<!-- What must be true when the work is done. Observable outcomes, not activities. -->
+
+## 2. Context
+
+### Sources (all verified readable)
+
+<!-- Every item the request referred to: path / URL / image, one line on what it is. -->
+
+### Key facts
+
+<!-- What the executor must know that isn't obvious from the code: constraints,
+     current behaviour, relevant files, glossary terms. -->
+
+## 3. Scope
+
+- **In scope:**
+- **Out of scope:**
+
+## 4. Decisions
+
+<!-- Every doubt resolved with the user, so nobody reopens it. -->
+
+| # | Question | Decision | Why |
+| --- | --- | --- | --- |
+| D1 | | | |
+
+## 5. Execution rules
+
+<!-- Agreed with the user, one question at a time. Write exact commands. -->
+
+1. **Agent management:**
+2. **Step validation:**
+3. **Next step:**
+4. **Final validation:**
+5. **Plan file in git:** <!-- versioned with each step commit | local, not committed -->
+6. **Failure handling:** if the same validation failure happens twice on a
+   step, stop, record the blocker in the progress log and report to the user.
+   A decision this plan doesn't cover is also a reason to stop and ask; record
+   the answer in Decisions.
+
+## 6. Steps
+
+### Step 1 — <title>
+
+- **Goal:**
+- **Mode:** subagent (`worker`) <!-- or: `/orchestrate` — why it is complex/delicate -->
+- **Depends on:** — <!-- step numbers -->
+- **Files / areas:**
+- **Instructions:** <!-- self-contained brief for an agent with no context -->
+- **Done when:**
+- **Validation:** <!-- rule 2 + anything specific to this step -->
+- **Human checkpoint:** no <!-- yes: before | after, and why -->
+
+### Step 2 — <title>
+
+<!-- same fields -->
+
+## 7. Progress log
+
+<!-- Updated by the executor after every step. The last line of the table and
+     "Next step" must always tell a newcomer exactly where things stand. -->
+
+| Step | Status | Commit / ref | Notes |
+| --- | --- | --- | --- |
+| 1 | todo | | |
+| 2 | todo | | |
+
+<!-- Status: todo | in progress | done | blocked | skipped -->
+
+**Next step:** Step 1 — <title>
+
+### Log
+
+- <YYYY-MM-DD> — Plan written and reviewed; ready to execute.

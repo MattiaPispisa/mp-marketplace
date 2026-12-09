@@ -1,0 +1,109 @@
+# Execution rules: what to agree and how to pick the defaults
+
+The plan must say not only *what* to do but *how* to run it, because the
+executor (usually the `execute-plan` skill, in a fresh session) follows these
+rules literally. Settle each rule below with the user, **one question at a
+time**, recommended option first.
+
+## Contents
+
+1. Where to look for project-specific defaults
+2. Rule 1 — Agent management
+3. Rule 2 — Step validation
+4. Rule 3 — Moving to the next step
+5. Rule 4 — Final validation
+6. Rule 5 — Plan file in git
+7. Rule 6 — Complex or delicate steps → `/orchestrate`
+8. Fixed rule — Failure handling
+
+## 1. Where to look for project-specific defaults
+
+The defaults below are fallbacks. Before asking, look for better ones in the
+context and the project, and recommend those instead (say where you found
+them):
+
+| Look in | What it tells you |
+| --- | --- |
+| `CLAUDE.md`, `CONTRIBUTING.md`, `README.md` | house rules: test/lint commands, commit conventions, branch/PR policy |
+| `package.json` scripts, `Makefile`, `justfile`, `pyproject.toml`, `pubspec.yaml`, `Cargo.toml`, `go.mod`… | the real test, lint, format, type-check, build commands |
+| `.github/workflows/`, other CI config | what CI runs — the best proxy for "validated" |
+| available subagents (e.g. `explorer`, `worker`, `researcher` from this plugin) | who can do the work |
+| available skills and MCP servers (e.g. a browser MCP, `/code-review`) | extra validation tools worth proposing |
+| git state (branch, remote, protected branches) | whether commit / push / PR is possible |
+
+## 2. Rule 1 — Agent management
+
+**Default:** the main session does no work itself. For each step it spawns a
+subagent (`worker` if available, otherwise a general-purpose agent) with the
+step's brief; when the subagent finishes, the main session validates the work
+(Rule 2) and moves to the next step (Rule 3).
+
+Why: the main session's context stays small and focused on review over many
+steps, and every step gets an independent check instead of a self-report.
+
+Alternatives to offer when they fit: run independent steps in parallel; let
+the main session do trivial steps itself; work entirely in the main session
+(small plans).
+
+## 3. Rule 2 — Step validation ("validate the work")
+
+**Default** (if nothing better is found): automated tests written for the
+step, plus the existing test suite, run by the main session itself — never
+trusting the subagent's report.
+
+Typical additions the user may ask for: linter / formatter / type-check,
+build, manual or browser checks through an MCP (e.g. "validation also uses
+mcp-chrome"), screenshots, a `/code-review` pass.
+
+Write the exact commands in the plan when you know them.
+
+## 4. Rule 3 — Moving to the next step
+
+**Default:** one commit per step, with a message describing the step,
+including the progress-log update if the plan file is versioned (Rule 5).
+
+Alternatives: commit and push; nothing (just update the progress log); a PR
+per step; a stop for human review after every step or after specific steps.
+
+## 5. Rule 4 — Final validation
+
+**Default:** the same as Rule 2, run on the whole result once the last step is
+done (full test suite).
+
+Typical additions: linter on the whole project, full build, end-to-end check,
+re-reading the original goal against the result.
+
+## 6. Rule 5 — Plan file in git
+
+Ask every time; recommend "versioned" unless the project ignores `.claude/`
+or the user keeps plans private.
+
+- **Versioned:** the plan file and its progress log are committed with each
+  step, so anyone (or any machine) resuming knows where things stand.
+- **Local:** the plan stays out of commits; suggest adding `.claude/plans/`
+  to `.gitignore`.
+
+## 7. Rule 6 — Complex or delicate steps → `/orchestrate`
+
+A subagent cannot spawn other subagents, so a step that needs several
+agents (explore, then implement, then research a doc, with review between
+them) can't be handed to a single subagent. For such steps the main session
+runs the `orchestrate` skill on that step instead.
+
+Mark a step as a candidate when it is:
+- **complex**: spans several modules or layers, needs exploration before the
+  edit can be specified, or mixes research and implementation;
+- **delicate**: irreversible or risky — data migrations, deletes, security or
+  auth, public APIs, payments, production config.
+
+Propose the candidates to the user (one question; a multi-select list of steps
+is fine) and say for each why. For delicate steps, also offer a human
+checkpoint before or after the step.
+
+## 8. Fixed rule — Failure handling
+
+Not asked, but always written in the plan (the user may edit it): if the same
+validation failure happens twice on a step, the executor stops, records the
+blocker in the progress log, and reports it to the user instead of trying a
+third variant. A decision the plan doesn't cover is also a reason to stop and
+ask, and the answer is recorded in the plan's Decisions section.

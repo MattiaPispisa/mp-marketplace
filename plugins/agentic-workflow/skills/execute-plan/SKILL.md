@@ -1,0 +1,85 @@
+---
+name: execute-plan
+description: Execute a plan file written by the blueprint skill (default location .claude/plans/), step by step, following the execution rules recorded in the plan itself — subagents per step, validation, what "next step" means, final validation — and keeping the plan's progress log up to date so work can resume at any time. Use when the user asks to execute, run, continue or resume a plan / "esegui il piano" / "riprendi il piano", or names a plan file to carry out.
+argument-hint: [plan-file]
+---
+
+# Execute plan
+
+Plan: $ARGUMENTS
+
+The plan file is the single source of truth: its **Decisions** and
+**Execution rules** were agreed with the user and bind you. Your job is to
+carry them out faithfully and keep the **Progress log** honest, so that
+anyone opening the file — you after a context reset, another session, the
+user — knows exactly which step is done and which comes next.
+
+## 1. Find the plan
+
+- If a path was given, use it.
+- Otherwise list `.claude/plans/*.md` whose status is not `done`. One → use
+  it (say which). Several → ask the user which one. None → say so and stop.
+
+## 2. Orient before acting
+
+1. Read the whole plan.
+2. If the status is `draft`, or the plan still has unresolved placeholders,
+   stop: it isn't ready — suggest finishing it with the `blueprint` skill.
+3. From the **Progress log**, find the next step (first one not `done` or
+   `skipped`). If a step is `in progress` or `blocked`, find out why from the
+   log before going on.
+4. Check that the repository agrees with the log: the commits it records
+   exist (`git log`), the working tree has no unexpected changes (the plan
+   file itself being new or modified is expected). If they
+   disagree, stop and ask the user — don't guess which one is right.
+5. Set the status to `in progress` if it isn't already.
+
+## 3. Run each step
+
+For each step, from the next one onwards:
+
+1. **Delegate as the rules say** (execution rule 1). By default the main
+   session does no work itself:
+   - Mode `subagent`: spawn the named agent (`worker` if available, else a
+     general-purpose one) with a self-contained brief built from the step:
+     goal, files, instructions, done-when, validation, the decisions that
+     apply, and the path of the plan file for reference. Ask for a short
+     report back: what changed, what was run, open issues.
+   - Mode `/orchestrate`: invoke the `orchestrate` skill with the plan path
+     and the step number (e.g. `.claude/plans/x.md step 3`). Subagents can't
+     spawn subagents, so this runs in the main session.
+   - Independent steps may run in parallel only if the rules allow it.
+   - A **human checkpoint** in the step means: stop there and wait for the
+     user's go-ahead.
+2. **Validate independently** (rule 2): run the validation commands yourself,
+   re-read the changed files, check every "done when" item. A subagent's
+   "all tests pass" is a claim to verify, not evidence.
+3. **If validation fails**, send the failure details back to a subagent to
+   fix. If the same failure happens twice, follow rule 6 failure handling: stop,
+   mark the step `blocked` in the progress log with what was tried, and
+   report to the user.
+4. **Update the progress log**: the step's status, commit/ref, notes worth
+   keeping (decisions made inside the reversible margin, caveats), the
+   **Next step** line, and a dated line in the Log.
+5. **Move on as the rules say** (rule 3): e.g. commit (with the progress-log
+   update included if rule 5 says the plan is versioned), commit + push, or stop
+   for review. Don't push, open PRs or touch shared state unless rule 3 says so.
+
+If you hit a decision the plan doesn't cover, stop and ask the user; record
+the answer in **Decisions** before continuing. If the plan turns out to be
+wrong (a step is impossible or contradicts the code), don't silently rewrite
+it: explain, propose the amendment, and apply it only once the user agrees.
+
+## 4. Finish
+
+After the last step:
+1. Run the **final validation** (rule 4) yourself.
+2. Re-read the plan's **Goal** and check the result satisfies it, not just
+   that it runs.
+3. Set the status to `done`, write the final Log line, and apply rules 3 and 5 to
+   this last update.
+4. Report: what was done, validation performed with results, and any open
+   issues or irreversible actions worth a second look.
+
+If you stop early (blocker, checkpoint, question), the progress log must
+already say where things stand before you report.
