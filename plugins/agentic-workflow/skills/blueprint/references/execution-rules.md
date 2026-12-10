@@ -3,7 +3,8 @@
 The plan must say not only *what* to do but *how* to run it, because the
 executor (usually the `execute-plan` skill, in a fresh session) follows these
 rules literally. Settle each rule below with the user, **one question at a
-time**, recommended option first.
+time**, recommended option first. Each question offers the "discuss" option
+and follows *When a doubt needs a conversation* in Phase 3 of `SKILL.md`.
 
 ## Contents
 
