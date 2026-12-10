@@ -4,6 +4,27 @@ All notable changes to this plugin are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- GitHub Actions workflow (`.github/workflows/validate.yml`) validating JSON manifests, strict YAML frontmatter, and relative Markdown links.
+
+### Changed
+
+- `blueprint`: trimmed description, used `${CLAUDE_SKILL_DIR}` for internal files, accepted chat context in Phase 0, and noted the 4-option multi-select limit.
+- `execute-plan` and `worker`: blocked worker git/plan edits, split `before`/`after` checkpoints, skipped duplicate `/agentic-workflow:orchestrate` checks, and tracked `in progress` steps and 2x worker stops.
+
+### Fixed
+
+- Commit-SHA ordering in `execute-plan` (versioned plans log subject/ref before committing; local plans commit first, then log SHA).
+- Frontmatter YAML parsing in `blueprint` and `execute-plan`, and missing `Glob` tool in `researcher`.
+- Plugin namespacing (`/agentic-workflow:*` and `agentic-workflow:*` subagents) across all files, plus stale `Opus 5.5` in `marketplace.json`.
+
+### Removed
+
+- Outdated `docs/agent-tree.png` diagram.
+
 ## [0.3.0] - 2026-12-10
 
 ### Changed
