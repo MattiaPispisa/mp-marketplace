@@ -79,13 +79,43 @@ first, details last). Then ask them **one at a time**:
 - Use `AskUserQuestion` when available (one question per call); otherwise ask
   in a plain message and wait for the reply.
 - Each question stands on its own: say briefly what you found that raises it.
-  Offer 2–4 concrete options, your recommendation first and marked
-  "(Recommended)", each with its trade-off.
+  Offer 2–3 concrete options, your recommendation first and marked
+  "(Recommended)", each with its trade-off. Add a final option to discuss the
+  doubt in chat, labelled in the user's language (e.g. "Let's discuss"). It
+  needs no trade-off: the recommended option stays first. In a plain message,
+  end the question with a line saying the user can also answer freely to
+  discuss it. Multi-select questions are exempt: no "discuss" option and no
+  3-option limit, since it would mix with the choices and cut the list; for
+  them, only the "Other" trigger below applies.
 - After every answer, re-evaluate the list: answers often close other doubts
-  or open new ones. If the answer contains a question or a request for
-  clarification, answer that first and re-ask if needed.
+  or open new ones. If the answer contains a question or a simple request for
+  clarification, answer that first and re-ask if needed. If the answer puts
+  the doubt itself in question, see the subsection below.
 - Record each decision (question, choice, why) for the plan's **Decisions**
   section.
+
+### When a doubt needs a conversation
+
+A one-line choice isn't always enough. The doubt may be badly posed, the
+options may miss the point, or the user may need to rethink the question.
+
+- **Enter** when the user picks the "discuss" option, or when the answer shows
+  the doubt itself is in question: it challenges the premise, reframes the
+  problem, replies with a fundamental question, or writes in "Other" something
+  that fits none of the options.
+- **During**, stay on that doubt. Don't ask other questions from the list:
+  they may depend on how this one closes, and would start from a premise about
+  to change. Use normal messages, not `AskUserQuestion`: open questions, facts
+  found in the code or context, a reformulation if the doubt was badly posed.
+- **Close** when the discussion seems to have reached a conclusion: write it
+  in 1–2 lines and ask for confirmation with `AskUserQuestion` (e.g.
+  "Confirm" / "Keep discussing", in the user's language); without the tool,
+  ask the same in a normal message. If the user wants to continue, continue.
+- **After confirmation**, record the decision for **Decisions**. If the doubt
+  was reformulated, record the new question, not the original. Then rebuild
+  the list of doubts: drop those superseded, rewrite those whose premise
+  changed, add new ones, reorder by impact. Then resume one question at a
+  time.
 
 Stop asking when no remaining doubt would change the plan. Then draft the
 step breakdown privately: each step small enough for a single subagent to
@@ -94,7 +124,9 @@ finish and verify in one go, with an observable "done when".
 ## Phase 4 — Agree how the work will be executed
 
 Once the work is well defined, agree the execution rules — again one question
-at a time, each with a recommended default derived from the context. Read
+at a time, each with a recommended default derived from the context. The
+"discuss" option and the rules of Phase 3 apply here too, including *When a
+doubt needs a conversation*. Read
 [references/execution-rules.md](references/execution-rules.md) now: it lists
 the rules to settle, the defaults, and where to look in the project for better
 defaults. In short:
