@@ -4,6 +4,18 @@ All notable changes to this plugin are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.0.0] - 2026-12-10
+
+### Changed
+
+- First stable release: no longer experimental.
+- The marketplace was renamed from `mp-marketplace` to `mattiapispisa` (repository `MattiaPispisa/agent-plugins`): reinstall required (see the marketplace README).
+- The README now explains how to work with the plugin: plan with `/blueprint`, optionally run the plan with `/execute-plan`, and use `/orchestrate` for complex tasks.
+
+### Removed
+
+- The outdated `docs/agent-tree.png` diagram (it still showed the removed Fable advisor).
+
 ## [0.3.0] - 2026-12-10
 
 ### Changed
